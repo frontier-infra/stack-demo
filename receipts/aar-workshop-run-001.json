@@ -1,0 +1,45 @@
+{
+  "aar": "0.02",
+  "subject": "did:web:frontierinfra.org:stack-demo-warden",
+  "principal": "did:web:frontierinfra.org",
+  "task": {
+    "id": "workshop-run-001",
+    "claim": "contract workshop-run-001 complete"
+  },
+  "verdict": "verified",
+  "ground_truth": "confirmed",
+  "reason": "goal-verify (goal-verify@0.1.0) ran 3 check(s) against reality; manifest sha256 bound",
+  "checks": [
+    {
+      "source": "receipts/meta-manifest.proof.json",
+      "query": "`npm test` passes (all endpoints incl. workforce-built uptime+version)",
+      "observed_at": "2026-07-07T17:20:08.922951+00:00",
+      "response_sha256": "bee35adb6782e2b9cb1f5733cf875596a69876c0ea6eab424d1470c4671b91bb",
+      "excerpt": "exit=0 :: > stack-demo@0.1.0 test\n> node --test\n\nTAP version 13\n# Subtest: board serves HTML with AVL discovery link\nok "
+    },
+    {
+      "source": "receipts/meta-manifest.proof.json",
+      "query": "job-001 AAR verifies (signature + evidence)",
+      "observed_at": "2026-07-07T17:20:08.922951+00:00",
+      "response_sha256": "5df2369b7e487b465190b652f81b42078e3a6c2c42bac0b76ff95152474a0493",
+      "excerpt": "exit=0 :: harness/aar/job-001.json\n  [✓] L0: Ed25519 signature valid\n  [✓] L1: ground_truth=confirmed\n  [✓] L1: evidence"
+    },
+    {
+      "source": "receipts/meta-manifest.proof.json",
+      "query": "job-002 AAR verifies (signature + evidence)",
+      "observed_at": "2026-07-07T17:20:08.922951+00:00",
+      "response_sha256": "72949a616769225276b942351790953f5ee535755303b017cefcbc5c2920cabf",
+      "excerpt": "exit=0 :: harness/aar/job-002.json\n  [✓] L0: Ed25519 signature valid\n  [✓] L1: ground_truth=confirmed\n  [✓] L1: evidence"
+    }
+  ],
+  "verifier": {
+    "id": "did:web:frontierinfra.org:goal-verify@0.1.0",
+    "independence": "same_principal"
+  },
+  "issued": "2026-07-07T17:20:24.743Z",
+  "sig": {
+    "alg": "Ed25519",
+    "by": "did:web:frontierinfra.org",
+    "value": "h7Aq21MXefasu6NGIlm2VJMkq4BTLFRZPEKNY6daH_t2gSLi-ed3ooeWR4Ri2AB5M5DK_v4XVMMpJSmeCCYeAw"
+  }
+}

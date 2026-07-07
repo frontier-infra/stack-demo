@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1"
+  ],
+  "id": "did:web:frontierinfra.org",
+  "verificationMethod": [
+    {
+      "id": "did:web:frontierinfra.org#key-1",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:frontierinfra.org",
+      "publicKeyJwk": {
+        "crv": "Ed25519",
+        "x": "wpYC7Peynz00gSSNi6O2XE7QP6uNXy9k0cTpODUdezM",
+        "kty": "OKP"
+      }
+    }
+  ],
+  "assertionMethod": [
+    "did:web:frontierinfra.org#key-1"
+  ]
+}

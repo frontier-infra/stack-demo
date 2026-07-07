@@ -1,0 +1,12 @@
+{
+  "id": "workshop-run-001",
+  "created": "2026-07-07T17:20:00+00:00",
+  "source": "meta-contract: the full-stack demo run itself, verified by Proctor's own verifier",
+  "goal": "The Workshop's first workforce run is complete and proven: all tests green, both task AARs Ed25519-verified at L2.",
+  "done_when": [
+    { "type": "test", "name": "`npm test` passes (all endpoints incl. workforce-built uptime+version)", "command": "npm test", "expect_pass": true },
+    { "type": "test", "name": "job-001 AAR verifies (signature + evidence)", "command": "node /Users/sem/code/frontier-infra/agentcontrolplane/tools/aar.mjs verify harness/aar/job-001.json --did-json receipts/did.json", "expect_pass": true },
+    { "type": "test", "name": "job-002 AAR verifies (signature + evidence)", "command": "node /Users/sem/code/frontier-infra/agentcontrolplane/tools/aar.mjs verify harness/aar/job-002.json --did-json receipts/did.json", "expect_pass": true }
+  ],
+  "cwd": "/Users/sem/code/frontier-infra/stack-demo"
+}

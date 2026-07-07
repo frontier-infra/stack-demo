@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createApp } from "../app/server.mjs";
 
 const withServer = async (fn) => {
@@ -41,6 +42,24 @@ test("health and jobs endpoints answer JSON", () =>
     assert.equal(health.ok, true);
     const jobs = await (await fetch(base + "/api/jobs")).json();
     assert.ok(Array.isArray(jobs));
+  }));
+
+test("uptime endpoint answers 200 with up:true", () =>
+  withServer(async (base) => {
+    const res = await fetch(base + "/api/uptime");
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.up, true);
+    assert.ok(Number.isInteger(body.uptimeSeconds));
+  }));
+
+test("version endpoint returns the package.json version", () =>
+  withServer(async (base) => {
+    const res = await fetch(base + "/api/version");
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+    assert.equal(body.version, pkg.version);
   }));
 
 test("receipts path traversal is rejected", () =>
