@@ -1,0 +1,57 @@
+{
+  "goal": "Extend The Workshop's API with two small, test-verified endpoints, built entirely by the agent workforce.",
+  "contract": {
+    "definition_of_done": "GET /api/uptime returns 200 JSON {up:true, uptimeSeconds:<number>=0>}; GET /api/version returns 200 JSON {version} matching package.json. Each endpoint has a node --test case. No other route changes.",
+    "acceptance_tests": [
+      "uptime endpoint answers with up===true",
+      "version endpoint matches package.json version"
+    ],
+    "immutable": [
+      "acceptance_tests"
+    ],
+    "constraints": [
+      "touch only app/server.mjs and test/",
+      "no new dependencies"
+    ],
+    "autonomy_ceiling": 0,
+    "proposed_by": "claude-fable (planner, this session)",
+    "ratified_by": "operator (Jason) via 'Go' on the full-stack demo; council ratification not run \u2014 demo stays in propose mode"
+  },
+  "repo": "/Users/sem/code/frontier-infra/stack-demo",
+  "mode": "propose",
+  "worker_cmd": "claude -p \"{task}\" --permission-mode acceptEdits",
+  "verify_cmd": "npm test",
+  "aar_tool": "/Users/sem/code/frontier-infra/agentcontrolplane/tools/aar.mjs",
+  "aar_priv": "/Users/sem/code/frontier-infra/stack-demo/secrets/stack-demo.jwk.json",
+  "subject": "did:web:frontierinfra.org:stack-demo-worker",
+  "principal": "did:web:frontierinfra.org",
+  "verifier": "did:web:frontierinfra.org:machine-driver-verify",
+  "max_attempts": 3,
+  "tick_seconds": 2,
+  "budget": {
+    "max_worker_runs": 8,
+    "max_wall_seconds": 1800
+  },
+  "tasks": [
+    {
+      "id": "job-001",
+      "goal": "In app/server.mjs add GET /api/uptime returning JSON {up:true, uptimeSeconds:<integer seconds since server start>}, and add a node:test case in test/app.test.mjs asserting 200 and up===true. Touch only app/server.mjs and test/app.test.mjs. Run npm test before finishing.",
+      "status": "done",
+      "attempts": 1,
+      "started": "2026-07-07T17:15:54+00:00",
+      "verify_tail": "e agent view\n  ---\n  duration_ms: 1.997917\n  type: 'test'\n  ...\n# Subtest: health and jobs endpoints answer JSON\nok 4 - health and jobs endpoints answer JSON\n  ---\n  duration_ms: 3.379708\n  type: 'test'\n  ...\n# Subtest: uptime endpoint answers 200 with up:true\nok 5 - uptime endpoint answers 200 with up:true\n  ---\n  duration_ms: 1.943083\n  type: 'test'\n  ...\n# Subtest: receipts path traversal is rejected\nok 6 - receipts path traversal is rejected\n  ---\n  duration_ms: 1.31275\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 88.279\n",
+      "done": "2026-07-07T17:16:46+00:00"
+    },
+    {
+      "id": "job-002",
+      "goal": "In app/server.mjs add GET /api/version returning JSON {version} where version is read from package.json, and add a node:test case in test/app.test.mjs asserting it equals the package.json version. Touch only app/server.mjs and test/app.test.mjs. Run npm test before finishing.",
+      "status": "done",
+      "attempts": 1,
+      "started": "2026-07-07T17:16:48+00:00",
+      "verify_tail": "on_ms: 3.544416\n  type: 'test'\n  ...\n# Subtest: uptime endpoint answers 200 with up:true\nok 5 - uptime endpoint answers 200 with up:true\n  ---\n  duration_ms: 2.240208\n  type: 'test'\n  ...\n# Subtest: version endpoint returns the package.json version\nok 6 - version endpoint returns the package.json version\n  ---\n  duration_ms: 1.702875\n  type: 'test'\n  ...\n# Subtest: receipts path traversal is rejected\nok 7 - receipts path traversal is rejected\n  ---\n  duration_ms: 1.17025\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 97.956625\n",
+      "done": "2026-07-07T17:18:00+00:00"
+    }
+  ],
+  "runs": 2,
+  "last_success_at": "2026-07-07T17:18:00+00:00"
+}

@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "job-001",
+    "title": "GET /api/uptime",
+    "goal": "In app/server.mjs add GET /api/uptime returning JSON {up:true, uptimeSeconds:<integer seconds since server start>}, and add a node:test case in test/app.test.mjs asserting 200 and up===true. Touch only app/server.mjs and test/app.test.mjs. Run npm test before finishing.",
+    "status": "done",
+    "verdict": "verified",
+    "ground_truth": "confirmed",
+    "conformance": "AAR L2 · sig valid",
+    "aar": "aar-job-001.json"
+  },
+  {
+    "id": "job-002",
+    "title": "GET /api/version",
+    "goal": "In app/server.mjs add GET /api/version returning JSON {version} where version is read from package.json, and add a node:test case in test/app.test.mjs asserting it equals the package.json version. Touch only app/server.mjs and test/app.test.mjs. Run npm test before finishing.",
+    "status": "done",
+    "verdict": "verified",
+    "ground_truth": "confirmed",
+    "conformance": "AAR L2 · sig valid",
+    "aar": "aar-job-002.json"
+  }
+]

@@ -159,6 +159,10 @@ export function createApp() {
     if (path === "/api/jobs") return send(200, "application/json", JSON.stringify(jobs(), null, 2));
     if (path === "/api/health")
       return send(200, "application/json", JSON.stringify({ ok: true, uptimeSeconds: Math.floor((Date.now() - STARTED) / 1000) }));
+    if (path === "/api/version")
+      return send(200, "application/json", JSON.stringify({ version: JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version }));
+    if (path === "/api/uptime")
+      return send(200, "application/json", JSON.stringify({ up: true, uptimeSeconds: Math.floor((Date.now() - STARTED) / 1000) }));
     if (path.startsWith("/receipts/")) {
       const name = normalize(path.slice("/receipts/".length));
       if (name.includes("..") || name.includes("/")) return send(400, "text/plain", "bad path");

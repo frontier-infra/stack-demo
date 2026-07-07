@@ -1,0 +1,28 @@
+{
+  "id": "workshop-run-001",
+  "verified_at": "2026-07-07T17:20:08.922951+00:00",
+  "verifier": "goal-verify@0.1.0",
+  "manifest_sha256": "1a631fdd230f2294311da9286747d603af1bbfb959807beccb8f53017ce355a6",
+  "checks": [
+    {
+      "name": "`npm test` passes (all endpoints incl. workforce-built uptime+version)",
+      "type": "test",
+      "passed": true,
+      "output": "exit=0 :: > stack-demo@0.1.0 test\n> node --test\n\nTAP version 13\n# Subtest: board serves HTML with AVL discovery link\nok 1 - board serves HTML with AVL discovery link\n  ---\n  duration_ms: 12.280459\n  type: 'test'\n  ...\n# Subtest: agent view is valid text/agent-view with required blocks\nok 2 - agent view is val"
+    },
+    {
+      "name": "job-001 AAR verifies (signature + evidence)",
+      "type": "test",
+      "passed": true,
+      "output": "exit=0 :: harness/aar/job-001.json\n  [\u2713] L0: Ed25519 signature valid\n  [\u2713] L1: ground_truth=confirmed\n  [\u2713] L1: evidence committed (1 check)\n  [\u2713] L2: independent verifier (id != subject)\n  [\u2713] \u2139: independence: same_principal (organizational attestation \u2014 disclose; not audit-grade)\n  \u2192 conformance: L2"
+    },
+    {
+      "name": "job-002 AAR verifies (signature + evidence)",
+      "type": "test",
+      "passed": true,
+      "output": "exit=0 :: harness/aar/job-002.json\n  [\u2713] L0: Ed25519 signature valid\n  [\u2713] L1: ground_truth=confirmed\n  [\u2713] L1: evidence committed (1 check)\n  [\u2713] L2: independent verifier (id != subject)\n  [\u2713] \u2139: independence: same_principal (organizational attestation \u2014 disclose; not audit-grade)\n  \u2192 conformance: L2"
+    }
+  ],
+  "signed_off": true,
+  "kickback_reason": null
+}
