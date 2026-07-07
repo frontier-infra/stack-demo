@@ -1,0 +1,14 @@
+{
+  "_comment": "Stamped from the project manifest by apply-blueprint.mjs. The gate ENGINES (scripts/gate-*.mjs) are generic and carry no project values — all policy lives here. List values are comma-delimited strings (manifest tokens render as plain strings). Edit values here freely after install; re-run the installer to reset from the manifest.",
+  "prodDb": {
+    "hostPatterns": "prod,railway.app,rlwy.net",
+    "destructivePatterns": "prisma db push,prisma migrate reset,--accept-data-loss,--force-reset,drop table,truncate",
+    "blockOnUnknown": "false"
+  },
+  "tenantIsolation": {
+    "scopeKey": "organizationId",
+    "scanGlobs": "app",
+    "allowlistGlobs": "",
+    "mode": "report"
+  }
+}

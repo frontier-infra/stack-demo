@@ -1,0 +1,13 @@
+{
+  "name": "stack-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Workshop — Frontier Infra full-stack demo: a board whose content is the stack's own receipts.",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "test": "node --test",
+    "build": "node --check app/server.mjs",
+    "lint": "node --check app/server.mjs && node --check harness/collect.mjs && node --check harness/proof-to-aar.mjs"
+  }
+}
