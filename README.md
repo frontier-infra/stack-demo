@@ -80,7 +80,7 @@ harness/proof-to-aar.mjs  ADL/Proctor proof.json → signed AAR (behave feeds pr
 receipts/                 served at /receipts/* — AARs, proofs, DID document
 ops/                      Maintainer Gate Blueprint (stamped)
 CLAUDE.md + .claude/      ADL discipline layers, roles, /goal + gates
-secrets/                  signing key (gitignored — rotate by republishing did.json)
+(signing key lives outside the repo: ~/.config/frontier-infra/keys/ — rotate by republishing did.json)
 ```
 
 ---

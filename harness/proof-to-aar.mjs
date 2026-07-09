@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
 const AAR_TOOL = "/Users/sem/code/frontier-infra/agentcontrolplane/tools/aar.mjs";
-const PRIV = new URL("../secrets/stack-demo.jwk.json", import.meta.url).pathname;
+const PRIV = process.env.AAR_PRIV ?? `${process.env.HOME}/.config/frontier-infra/keys/frontierinfra-org.jwk.json`;
 
 const [proofPath, outPath] = process.argv.slice(2);
 if (!proofPath || !outPath) {

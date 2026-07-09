@@ -22,7 +22,7 @@
   "worker_cmd": "claude -p \"{task}\" --permission-mode acceptEdits",
   "verify_cmd": "npm test",
   "aar_tool": "/Users/sem/code/frontier-infra/agentcontrolplane/tools/aar.mjs",
-  "aar_priv": "/Users/sem/code/frontier-infra/stack-demo/secrets/stack-demo.jwk.json",
+  "aar_priv": "/Users/sem/.config/frontier-infra/keys/frontierinfra-org.jwk.json",
   "subject": "did:web:frontierinfra.org:stack-demo-worker",
   "principal": "did:web:frontierinfra.org",
   "verifier": "did:web:frontierinfra.org:machine-driver-verify",
