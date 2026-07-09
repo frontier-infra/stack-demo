@@ -2,6 +2,11 @@
 // The "behave feeds prove" seam: goal-verify checks reality and signs off;
 // this converts that proof into the org's portable, Ed25519-signed AAR format.
 //
+// NOTE (2026-07-08): this seam is now PRODUCTIZED in Proctor itself (aar_emit.py —
+// auto-emits at every sign-off when ~/.claude/goal-contract/aar.config.json exists).
+// This script stays as the spec's portable, dependency-light reference:
+// adl/specs/adl-contract-and-proof.md §7 "AAR emission".
+//
 // Usage: node harness/proof-to-aar.mjs <proof.json> <out-aar.json>
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
