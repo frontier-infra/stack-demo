@@ -35,6 +35,8 @@ function agentView() {
     "  - id: jobs_json", "    method: GET", "    href: /api/jobs",
     "  - id: health", "    method: GET", "    href: /api/health",
     "  - id: receipt", "    method: GET", "    href: /receipts/{file}",
+    "  - id: run_meta_aar", "    method: GET", "    href: /receipts/aar-workshop-run-001.json",
+    "  - id: case_study", "    method: GET", "    href: https://frontierinfra.org/workshop",
     "  - id: repo", "    method: GET", "    href: https://github.com/frontier-infra/stack-demo", "",
     "@context",
     "  > This repo is the Frontier Infra full-stack demo: governed by the Maintainer Gate Blueprint, disciplined by ADL, enforced by Proctor, driven by machine-driver (fresh claude -p worker per task, verified by tests, never self-graded), proven by Ed25519-signed AARs, declared via AVL (this very view). Verify any AAR with agentcontrolplane's tools/aar.mjs.", "",
@@ -123,6 +125,8 @@ function boardHtml() {
   .bad{color:#ff6b6b;border:1px solid #5c2323;border-radius:1rem;padding:.1rem .6rem;font-size:.72rem}
   .wait{color:var(--muted);border:1px solid var(--line);border-radius:1rem;padding:.1rem .6rem;font-size:.72rem}
   .lvl{color:var(--purple);font-size:.72rem;margin-left:.6rem}
+  .card.meta{border-color:var(--green2)}
+  .card.meta{border-color:var(--green2)}
   .links{font-size:.82rem}
   footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem}
 </style></head><body><div class="wrap">
@@ -133,6 +137,21 @@ function boardHtml() {
   (Maintainer Gate Blueprint), disciplined (ADL), enforced (Proctor), driven
   (machine-driver), and proven (signed AARs). Nothing here is asserted; everything links its receipt.</p>
   ${cards || "<p class='goal'>No jobs yet — the workforce hasn't run.</p>"}
+  <article class="card meta">
+    <div class="head"><span class="mono id">workshop-run-001</span><span class="ok">verified</span></div>
+    <h3>The run itself, attested</h3>
+    <p class="goal">Proctor's own verifier ran the run's meta-contract — all tests green AND both
+    task attestations valid — and signed the proof (3/3 checks), which was bridged into a signed
+    meta-AAR. The demo attesting the demo.</p>
+    <p class="links mono">
+      <a href="/receipts/aar-workshop-run-001.json">meta-AAR →</a>
+      <a href="/receipts/meta-manifest.proof.json">Proctor proof →</a>
+      <span class="lvl">AAR L2 · sig valid</span>
+    </p>
+  </article>
+  <p class="goal">New here? The full story of this run — who built what, what broke honestly, and
+  how to verify it yourself — is the case study:
+  <a href="https://frontierinfra.org/workshop">frontierinfra.org/workshop</a>.</p>
   <footer>Agents: read this board directly at <a href="/.agent" class="mono">/.agent</a> (AVL) ·
   verify any AAR with <span class="mono">aar.mjs verify</span> ·
   <a href="https://github.com/frontier-infra/stack-demo">source</a></footer>
